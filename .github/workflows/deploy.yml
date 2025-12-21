@@ -22,6 +22,7 @@ jobs:
       - name: Setup pnpm
         run: |
             curl -fsSL https://get.pnpm.io/install.sh | sh -
+            source /home/runner/.bashrc
             pnpm env use --global lts
             pnpm add -g corepack
       - name: Install build dependencies
