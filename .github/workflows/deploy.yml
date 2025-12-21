@@ -19,10 +19,12 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Setup pnpm
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - name: Setup Node.js environment
         run: |
-            curl -fsSL https://get.pnpm.io/install.sh | sh -
-            source /home/runner/.bashrc
             pnpm env use --global lts
             pnpm add -g corepack
       - name: Install build dependencies
