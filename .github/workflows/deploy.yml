@@ -1,34 +1,42 @@
 name: Deploy to GitHub Pages
 
+permissions: write-all
+
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
-
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: demo
-      url: ${{ steps.deploy_to_pages.outputs.github_pages_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
-      - name: Vite Github Pages Deployer
-        uses: skywarth/vite-github-pages-deployer@master
-        id: deploy_to_pages
+        uses: actions/checkout@v4
         with:
-          package_manager: pnpm
+          fetch-depth: 0
+      - name: Setup pnpm
+        run: |
+            curl -fsSL https://get.pnpm.io/install.sh | sh -
+            pnpm env use --global lts
+            pnpm add -g corepack
+      - name: Install build dependencies
+        run: pnpm i --color
+      - name: Build
+        run: pnpm run build
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./dist
+          name: github-pages
+
+      - name: Deploy
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
+        id: deployment
+            
