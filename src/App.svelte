@@ -41,13 +41,11 @@
 		id="bg"
 	>
 		<div
-			class="py-4 px-6 flex flex-col items-center justify-center w-1/3 z-40 rounded-3xl bg-slate-800"
+			class="py-4 px-6 flex flex-col items-center justify-center w-1/3 z-40 rounded-3xl bg-slate-800 gap-5"
 		>
 			<h1 class="font-header font-black text-4xl text-center">
 				RobotLeopard86 Documentation Hub
 			</h1>
-			<br />
-			<br />
 			<div class="grid grid-cols-2 grid-rows-2 gap-5">
 				<ProjectCard
 					id="CacaoEngine"
