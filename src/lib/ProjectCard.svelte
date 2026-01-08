@@ -15,7 +15,7 @@
 		{props.title}
 	</h1>
 	<br />
-	<div class="flex flex-row items-center justify-start">
+	<div class="flex flex-row items-center justify-start w-full">
 		<img src={props.logo} alt={props.title + " logo"} class="w-1/2" />
 		<div class="flex flex-col items-end justify-center w-1/2">
 			<a
@@ -23,6 +23,7 @@
 				href={`https://robotleopard86.github.io/${props.id}`}
 				>View Docs &#8594;</a
 			>
+			<br />
 			<a
 				class="text-white text-center text-2xl"
 				href={`https://github.com/RobotLeopard86/${props.id}`}

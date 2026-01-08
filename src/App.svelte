@@ -33,18 +33,22 @@
 	});
 </script>
 
-<Particles id="tsparticles" class="" style="" options={particlesConfig} />
+<Particles
+	id="tsparticles"
+	class="absolute w-dvh h-dvh"
+	style=""
+	options={particlesConfig}
+/>
 
 <main>
 	<div
 		class="w-screen min-h-screen flex items-center justify-center -z-50 dark"
-		id="bg"
 	>
 		<div
-			class="py-4 px-6 flex flex-col items-center justify-center w-1/3 z-40 rounded-3xl bg-slate-800 gap-5"
+			class="py-4 px-6 flex flex-col items-center justify-center w-1/2 z-40 rounded-3xl bg-slate-800 gap-5"
 		>
 			<h1 class="font-header font-black text-4xl text-center">
-				RobotLeopard86 Documentation Hub
+				RobotLeopard86 Projects
 			</h1>
 			<div class="grid grid-cols-2 grid-rows-2 gap-5">
 				<ProjectCard
@@ -59,7 +63,7 @@
 				/>
 				<ProjectCard id="Jaguar" title="Jaguar" logo={JaguarLogo} />
 				<p class="text-white font-bold text-2xl">
-					Silica documentation coming soon...
+					Silica coming soon...
 				</p>
 			</div>
 		</div>
