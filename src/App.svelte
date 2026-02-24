@@ -7,6 +7,7 @@
 	import CacaoLogo from "./assets/cacao_logo.png";
 	import ExathreadLogo from "./assets/exathread_logo.png";
 	import JaguarLogo from "./assets/jaguar_logo.png";
+	import AstraLogo from "./assets/astra_logo.png";
 
 	import ProjectCard from "./lib/ProjectCard.svelte";
 
@@ -48,7 +49,7 @@
 			class="py-4 px-6 flex flex-col items-center justify-center w-1/2 z-40 rounded-3xl bg-slate-800 gap-5"
 		>
 			<h1 class="font-header font-black text-4xl text-center">
-				RobotLeopard86 Projects
+				Owen Z. Siebers' Projects
 			</h1>
 			<div class="grid grid-cols-2 grid-rows-2 gap-5">
 				<ProjectCard
@@ -61,10 +62,16 @@
 					title="Exathread"
 					logo={ExathreadLogo}
 				/>
-				<ProjectCard id="Jaguar" title="Jaguar" logo={JaguarLogo} />
-				<p class="text-white font-bold text-2xl">
-					Silica coming soon...
-				</p>
+				<ProjectCard 
+					id="Jaguar"
+					title="Jaguar"
+					logo={JaguarLogo} 
+				/>
+				<ProjectCard 
+					id="Astra"
+					title="Astra"
+					logo={AstraLogo} 
+				/>
 			</div>
 		</div>
 	</div>
